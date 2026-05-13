@@ -1,0 +1,52 @@
+@model IEnumerable<TodoListApp.Models.TodoItem>
+
+@{
+    ViewData["Title"] = "DANH SÁCH CÔNG VIỆC";
+}
+
+<div class="text-center">
+    <h2 class="display-4 text-success font-weight-bold">DANH SÁCH CÔNG VIỆC</h2>
+</div>
+
+<p>
+    <a asp-action="Create" class="text-primary">Tạo mới công việc</a>
+</p>
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Id)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IsCompleted)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                <form asp-action="ToggleComplete" method="post" class="d-inline">
+                    <input type="hidden" name="id" value="@item.Id" />
+                    <input type="checkbox" onchange="this.form.submit()" @(item.IsCompleted ? "checked" : "") />
+                </form>
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.Id">Sửa</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">Chi tiết</a> |
+                <a asp-action="Delete" asp-route-id="@item.Id">Xoá</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
